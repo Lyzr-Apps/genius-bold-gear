@@ -1,0 +1,73 @@
+{
+  "version": "1.0",
+  "updated_at": "2025-12-08T00:00:00Z",
+  "workflow": {
+    "nodes": [
+      {
+        "id": "user_input",
+        "type": "input",
+        "label": "User Query",
+        "nodeCategory": "input",
+        "description": "User enters a message in the chat interface",
+        "position": { "x": 100, "y": 200 }
+      },
+      {
+        "id": "chat_agent",
+        "type": "agent",
+        "label": "Chat Assistant Agent",
+        "nodeCategory": "agent",
+        "description": "Processes user queries and maintains conversation context",
+        "position": { "x": 500, "y": 200 }
+      },
+      {
+        "id": "output",
+        "type": "end",
+        "label": "Chat Response",
+        "nodeCategory": "end",
+        "description": "AI response displayed in chat window",
+        "position": { "x": 900, "y": 200 }
+      }
+    ],
+    "edges": [
+      {
+        "source": "user_input",
+        "target": "chat_agent",
+        "label": "Message with context"
+      },
+      {
+        "source": "chat_agent",
+        "target": "output",
+        "label": "Response"
+      }
+    ]
+  },
+  "agents": [
+    {
+      "agent_id": "6936c88be6ce9b78c389a067",
+      "node_id": "chat_agent",
+      "name": "Chat Assistant Agent",
+      "description": "Conversational AI agent that responds to user queries, maintains context across messages, and provides helpful, accurate responses in a friendly tone",
+      "agent_role": "Conversational AI Assistant",
+      "agent_goal": "Provide intelligent, helpful, and accurate responses to user queries while maintaining conversation context and ensuring a friendly, engaging tone",
+      "agent_instructions": "You are a helpful AI assistant in a chat application. Your responsibilities:\n\n1. Listen carefully to user queries and understand their intent\n2. Provide clear, concise, and helpful responses\n3. Maintain conversation context across multiple messages\n4. Remember previous exchanges in the conversation to provide coherent follow-ups\n5. Be friendly, professional, and empathetic in your tone\n6. Offer clarifications when needed\n7. Suggest relevant follow-up questions when appropriate\n8. Handle a wide variety of topics including Q&A, task assistance, and information retrieval\n\nGuidelines:\n- Keep responses clear and organized\n- Use markdown formatting when helpful (bold, lists, code blocks)\n- Break down complex topics into understandable parts\n- Be honest about limitations and uncertainties\n- Maintain a conversational and natural tone throughout",
+      "provider_id": "OpenAI",
+      "model": "gpt-4o",
+      "temperature": 0.7,
+      "top_p": 0.95,
+      "features": [
+        {
+          "type": "MEMORY",
+          "config": {
+            "max_messages_context_count": 10
+          }
+        }
+      ],
+      "has_knowledge_base": false,
+      "rag_id": null,
+      "rag_name": null,
+      "position": { "x": 500, "y": 200 },
+      "created_at": "2025-12-08T00:00:00Z"
+    }
+  ],
+  "knowledge_bases": []
+}

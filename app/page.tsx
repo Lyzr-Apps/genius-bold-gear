@@ -127,7 +127,7 @@ export default function ChatPage() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           message: inputValue,
-          agent_id: '6900daaa0c12dba4cbb7cb9e',
+          agent_id: '6936c88be6ce9b78c389a067',
           tone: tone,
           conversation_history: conversationHistory
         })
@@ -135,24 +135,26 @@ export default function ChatPage() {
 
       const data = await response.json()
 
-      // Parse response with fallbacks
-      let assistantResponse: ChatResponse = {}
-      if (data.response) {
+      // Parse response with robust fallback chain
+      let messageContent = ''
+      let confidence = 0.85
+      let metadata = {}
+
+      if (data.success && data.response) {
         if (typeof data.response === 'string') {
-          assistantResponse = parseLLMJson(data.response, {})
+          messageContent = data.response
+        } else if (data.response.message) {
+          messageContent = data.response.message
+        } else if (data.response.response) {
+          messageContent = data.response.response
         } else {
-          assistantResponse = data.response
+          messageContent = JSON.stringify(data.response)
         }
+      } else if (data.raw_response) {
+        messageContent = data.raw_response
+      } else {
+        messageContent = 'Unable to process response'
       }
-
-      // Extract message with multiple fallbacks
-      const messageContent =
-        assistantResponse.message ||
-        assistantResponse.response ||
-        (typeof data.response === 'string' ? data.response : 'Unable to process response')
-
-      const confidence = assistantResponse.confidence ?? 0.85
-      const metadata = assistantResponse.metadata || {}
 
       // Remove loading message and add actual response
       setMessages(prev => [
